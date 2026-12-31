@@ -1,8 +1,15 @@
-import express, { type Request, type Response, type Router } from 'express';
+import express, { type NextFunction, type Request, type Response, type Router } from 'express';
 import * as fs from 'fs';
+import { STATUS_CODES } from 'http';
 import * as path from 'path';
 import type { FileServingConfig, FileServingRouterOptions } from './types.ts';
 import { parseStoredName, resolveResourceStorePath } from './utils.ts';
+
+// Fixed texts for the client errors sendFile can report; other 4xx statuses use the standard reason phrase
+const CLIENT_ERROR_TEXT: Record<number, string> = {
+  404: 'File not found',
+  416: 'Range not satisfiable',
+};
 
 // Default delimiter for parsing stored filenames (matches utils.ts default)
 const DEFAULT_DELIMITER = '~';
@@ -15,7 +22,8 @@ const DEFAULT_DELIMITER = '~';
  * - File existence validation
  * - Automatic original filename extraction from ID-prefixed filenames
  * - Configurable Content-Type and Content-Disposition headers
- * - Standard error responses (403, 404, 500)
+ * - Streams the file from disk (no whole-file read into memory)
+ * - Standard error responses (400 malformed URL, 403, 404, 412/416 for failed preconditions and unsatisfiable Ranges, 500)
  *
  * @param config - File serving configuration (resourceStoreUri, delimiter, generateId)
  * @param options - Router options (contentType, contentDisposition)
@@ -80,9 +88,6 @@ export function createFileServingRouter(config: FileServingConfig, options: File
         return;
       }
 
-      // Read file
-      const data = fs.readFileSync(filePath);
-
       // Parse original filename from ID-prefixed stored name
       // This works even if the original filename contains the delimiter
       const { filename: originalFilename } = parseStoredName(filename, delimiter);
@@ -97,12 +102,36 @@ export function createFileServingRouter(config: FileServingConfig, options: File
       // Set Content-Disposition header with properly encoded filename
       res.setHeader('Content-Disposition', `${contentDisposition}; filename="${encodeURIComponent(originalFilename)}"`);
 
-      // Send file
-      res.send(data);
+      // Stream the file. Names may start with a dot, so dotfiles are allowed; the containment check above is the guard.
+      // cacheControl: false keeps the response free of a Cache-Control header.
+      res.sendFile(filename, { root: resolvedStorageDir, dotfiles: 'allow', cacheControl: false }, (error) => {
+        if (error && !res.headersSent) {
+          res.removeHeader('Content-Disposition');
+          res.removeHeader('Content-Type');
+          // send reports client errors (416, 412, 404 ...) with a 4xx status: answer a fixed text, never the error's message (it can hold a path).
+          // Anything else (a directory, an unreadable file) is a 500.
+          const status = (error as { status?: unknown }).status;
+          if (typeof status === 'number' && status >= 400 && status < 500) {
+            res.status(status).send(CLIENT_ERROR_TEXT[status] ?? STATUS_CODES[status] ?? 'Bad request');
+          } else {
+            res.status(500).send('Internal server error');
+          }
+        }
+      });
     } catch (_error) {
       // Handle unexpected errors
       res.status(500).send('Internal server error');
     }
+  });
+
+  // A malformed URL (e.g. /files/%) fails to decode the filename inside this router. Answer it here with a fixed text,
+  // because Express's default error page shows server paths and a stack outside production. Any other error is passed on untouched.
+  router.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (error instanceof URIError && (error as { status?: number }).status === 400 && !res.headersSent) {
+      res.status(400).send('Bad request');
+      return;
+    }
+    next(error);
   });
 
   return router;

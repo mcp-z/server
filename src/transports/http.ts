@@ -132,8 +132,9 @@ export function createHttpMcpRouter({ mcpServer, logger, port, allowedOrigins: e
   // `createMcpHandler` serves the 2026-07-28 revision from `factory` and, by default
   // (`legacy` omitted, never 'reject'), falls back to old-school stateless serving for
   // 2025-era traffic from the SAME factory - both eras can never drift apart. GET is
-  // answered by the handler itself (2026-07-28's `subscriptions/listen`); there is no
-  // GET stub here anymore.
+  // answered by the handler itself with 405 Method Not Allowed in both revisions (the
+  // 2026-07-28 revision removed the GET stream endpoint; `subscriptions/listen` is a
+  // POST request); there is no GET stub here.
   const handler = createMcpHandler(factory, {
     onerror: (error) => logger.error('Error handling MCP request:', { message: error.message, stack: error.stack }),
   });

@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.5.0] - 2026-12-31
+
+### Fixed
+
+- `reserveFile` and `writeFile` no longer fail with `ENOENT` for a filename with directory parts, such as `reports/q1.pdf`. It is now stored as `q1.pdf`.
+- **Security:** `reserveFile` and `writeFile` no longer let a caller-supplied filename write outside the resource store. Only the base name is kept (the text after the last `/` or `\`, on every OS), so a name such as `x/../../victim.txt` or `/etc/passwd` is stored inside the store and cannot overwrite another file. A name that reduces to nothing, `.` or `..` is stored as `file`. Ordinary names, including spaces, Unicode and the delimiter, are unchanged.
+- `getFileUri` escapes the stored name in HTTP links as one URL path segment, so names containing `#`, `?`, `%` or spaces now fetch through `createFileServingRouter`. `file://` links for stdio are unchanged.
+- `createFileServingRouter` answers a malformed URL such as `/files/%` with `400 Bad request` instead of Express's default error page, which shows server paths and a stack outside production. Errors from other routes of the host app still reach the host's own error handler.
+
+### Changed
+
+- A link whose name leaves the store with `..` and comes back in (for example `/files/..%2Fstore%2Fid~a.txt`) now answers `403`; before, it was served. `getFileUri` never produces such a link.
+- `createFileServingRouter` streams files from disk instead of reading each one into memory. It now also answers `Range` requests (`206`, or `416` with `Content-Range: bytes */<size>` when the range starts beyond the end of the file), a failed `If-Match` or `If-Unmodified-Since` with `412`, and `If-Modified-Since` with `304`, and sends `Last-Modified` and `Accept-Ranges` headers. The `ETag` is now built from the file's size and modification time instead of its contents, so cached copies revalidate once after the upgrade. No `Cache-Control` header is added. `Content-Type` and `Content-Disposition` are unchanged.
+- Error answers from the file router (`404`, `412`, `416`, `400`, `500`) are short fixed texts that never include a server path or the underlying error message.
+
 ## [2.4.0] - 2026-11-19
 
 ### Added

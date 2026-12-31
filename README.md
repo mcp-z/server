@@ -36,11 +36,12 @@ const buildServer = () => {
   return server;
 };
 
-if (config.transport.type === 'stdio') {
+const { transport } = config;
+if (transport.type === 'stdio' || transport.port === undefined) {
   await connectStdio(buildServer, { logger });
 } else {
   const app = express();
-  await connectHttp(buildServer, { logger, app, port: config.transport.port });
+  await connectHttp(buildServer, { logger, app, port: transport.port });
 }
 ```
 
@@ -157,10 +158,10 @@ const composed = composeMiddleware({ tools, resources, prompts }, [
 
 For servers that generate files (PDFs, CSVs, images):
 
-- `reserveFile()` - Reserve a file path for streaming writes
-- `writeFile()` - Write a buffer directly
-- `getFileUri()` - `file://` or `http://` URI based on transport
-- `createFileServingRouter()` - Express router to serve files
+- `reserveFile()` - Reserve a file path for streaming writes. Only the base name of the filename you pass is kept (text after the last `/` or `\`, or `file` if that is empty, `.` or `..`), so a caller-supplied name can never place a file outside the store
+- `writeFile()` - Write a buffer directly (same filename handling)
+- `getFileUri()` - `file://` or `http://` URI based on transport; the HTTP form escapes the stored name as one URL path segment, so names with spaces, `#`, `?` or `%` still fetch through the router
+- `createFileServingRouter()` - Express router that streams files from the store
 
 ```ts
 import { reserveFile, getFileUri, createFileServingRouter } from '@mcp-z/server';

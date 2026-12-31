@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import { writeFile as fsWriteFile, mkdir } from 'fs/promises';
 import { join, resolve } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { toUSVString } from 'util';
 import type { TransportConfig } from '../types.ts';
 import type { FileReservation, FileServingConfig, FileUriConfig } from './types.ts';
 
@@ -115,12 +116,26 @@ export function parseStoredName(storedName: string, delimiter: string): { id: st
 }
 
 /**
+ * Reduce a caller-supplied filename to its base name.
+ *
+ * Takes everything after the last `/` or `\` (on every OS), so directory parts, `..` segments
+ * and absolute paths cannot place a file outside the store. An empty result, `.` or `..`
+ * becomes `file`. An unpaired surrogate is replaced by U+FFFD. Ordinary names, including spaces, Unicode and the delimiter, are unchanged.
+ * @internal
+ */
+function toBaseName(originalFilename: string): string {
+  // An unpaired surrogate becomes U+FFFD: the disk would store it that way, and encodeURIComponent throws on it
+  const base = toUSVString(originalFilename.slice(Math.max(originalFilename.lastIndexOf('/'), originalFilename.lastIndexOf('\\')) + 1));
+  return base === '' || base === '.' || base === '..' ? 'file' : base;
+}
+
+/**
  * Reserve a file location for streaming writes
  *
  * Generates a validated ID and returns all paths needed to write the file.
  * Does NOT create the file - caller should write to fullPath using streams or other means.
  *
- * @param originalFilename - Original filename to preserve
+ * @param originalFilename - Original filename to preserve. Only its base name is kept (text after the last `/` or `\`; `file` if that is empty, `.` or `..`), so the file always lands directly inside the store.
  * @param config - File serving configuration
  * @returns FileReservation with id, storedName, and fullPath
  *
@@ -144,7 +159,7 @@ export async function reserveFile(originalFilename: string, config: FileServingC
   await mkdir(outputDir, { recursive: true });
 
   const id = generateValidatedId(delimiter, generateIdFn);
-  const storedName = formatStoredName(id, originalFilename, delimiter);
+  const storedName = formatStoredName(id, toBaseName(originalFilename), delimiter);
   const fullPath = join(outputDir, storedName);
 
   return { id, storedName, fullPath };
@@ -157,7 +172,7 @@ export async function reserveFile(originalFilename: string, config: FileServingC
  * Generates ID, formats filename, creates directory, and writes file atomically.
  *
  * @param buffer - File content as a Buffer
- * @param originalFilename - Original filename to preserve
+ * @param originalFilename - Original filename to preserve; reduced to its base name as in reserveFile()
  * @param config - File serving configuration
  * @returns FileReservation with id, storedName, and fullPath
  *
@@ -178,7 +193,7 @@ export async function writeFile(buffer: Buffer, originalFilename: string, config
 /**
  * Generate a file URI based on the transport type
  *
- * @param storedFilename - The stored filename (ID-prefixed)
+ * @param storedFilename - The stored filename (ID-prefixed). For HTTP it is escaped as a single URL path segment, so `#`, `?`, `%` and spaces survive.
  * @param transport - The transport configuration (undefined for stdio)
  * @param config - Configuration for URI generation
  * @returns URI string (file:// for stdio, http:// for HTTP transports)
@@ -219,5 +234,5 @@ export function getFileUri(storedFilename: string, transport: TransportConfig | 
 
   const base = config.baseUrl || `http://localhost:${transport.port}`;
   const endpoint = config.endpoint || '/files';
-  return `${base}${endpoint}/${storedFilename}`;
+  return `${base}${endpoint}/${encodeURIComponent(storedFilename)}`;
 }
