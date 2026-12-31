@@ -21,7 +21,7 @@
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">storedFilename</span>: <span class="tsd-signature-type">string</span></span>
-<div class="tsd-comment tsd-typography"><p>The stored filename (ID-prefixed)</p>
+<div class="tsd-comment tsd-typography"><p>The stored filename (ID-prefixed). For HTTP it is escaped as a single URL path segment, so <code>#</code>, <code>?</code>, <code>%</code> and spaces survive.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">transport</span>: <a href="../types/TransportConfig.html" class="tsd-signature-type tsd-kind-type-alias">TransportConfig</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
 <div class="tsd-comment tsd-typography"><p>The transport configuration (undefined for stdio)</p>
@@ -48,7 +48,7 @@
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/ddf6880611b3ca6bf219053f8cabe5fc107a55c9/src/file-serving/utils.ts#L206">file-serving/utils.ts:206</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/808662d03cde171f209d5f3c4339fb03045ccd09/src/file-serving/utils.ts#L221">file-serving/utils.ts:221</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

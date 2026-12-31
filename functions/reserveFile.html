@@ -23,7 +23,7 @@ Does NOT create the file - caller should write to fullPath using streams or othe
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">originalFilename</span>: <span class="tsd-signature-type">string</span></span>
-<div class="tsd-comment tsd-typography"><p>Original filename to preserve</p>
+<div class="tsd-comment tsd-typography"><p>Original filename to preserve. Only its base name is kept (text after the last <code>/</code> or <code>\</code>; <code>file</code> if that is empty, <code>.</code> or <code>..</code>), so the file always lands directly inside the store.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">config</span>: <a href="../interfaces/FileServingConfig.html" class="tsd-signature-type tsd-kind-interface">FileServingConfig</a></span>
 <div class="tsd-comment tsd-typography"><p>File serving configuration</p>
@@ -37,7 +37,7 @@ Does NOT create the file - caller should write to fullPath using streams or othe
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/ddf6880611b3ca6bf219053f8cabe5fc107a55c9/src/file-serving/utils.ts#L139">file-serving/utils.ts:139</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/808662d03cde171f209d5f3c4339fb03045ccd09/src/file-serving/utils.ts#L154">file-serving/utils.ts:154</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

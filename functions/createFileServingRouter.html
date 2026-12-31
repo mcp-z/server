@@ -22,7 +22,8 @@
 <li>File existence validation</li>
 <li>Automatic original filename extraction from ID-prefixed filenames</li>
 <li>Configurable Content-Type and Content-Disposition headers</li>
-<li>Standard error responses (403, 404, 500)</li>
+<li>Streams the file from disk (no whole-file read into memory)</li>
+<li>Standard error responses (400 malformed URL, 403, 404, 412/416 for failed preconditions and unsatisfiable Ranges, 500)</li>
 </ul>
 </div>
 <div class="tsd-parameters">
@@ -48,7 +49,7 @@
 
 </div></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/ddf6880611b3ca6bf219053f8cabe5fc107a55c9/src/file-serving/router.ts#L48">file-serving/router.ts:48</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/808662d03cde171f209d5f3c4339fb03045ccd09/src/file-serving/router.ts#L56">file-serving/router.ts:56</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
