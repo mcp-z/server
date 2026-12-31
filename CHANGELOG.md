@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.6.0] - 2026-12-31
+
+### Added
+
+- `expectedResource` option (`string | URL`) on `bearerAuth` in `connectHttp` and `createHttpMcpRouter` (typed via exported `McpBearerAuthOptions`), forwarded to the SDK's `requireBearerAuth` so tokens issued for a different resource or without a resource are rejected with `401 invalid_token`. When omitted, behavior is unchanged.
+
 ## [2.5.0] - 2026-12-31
 
 ### Fixed

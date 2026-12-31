@@ -1,9 +1,9 @@
 import { hostHeaderValidation, originValidation, toNodeHandler } from '@modelcontextprotocol/node';
-import { type BearerAuthOptions, createMcpHandler, localhostAllowedHostnames, type McpServer, type McpServerFactory, requireBearerAuth } from '@modelcontextprotocol/server';
+import { createMcpHandler, localhostAllowedHostnames, type McpServer, type McpServerFactory, requireBearerAuth } from '@modelcontextprotocol/server';
 import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import * as http from 'http';
-import type { CreateHttpMcpRouterOptions, Logger, SetupHttpTransportResult } from '../types.ts';
+import type { CreateHttpMcpRouterOptions, Logger, McpBearerAuthOptions, SetupHttpTransportResult } from '../types.ts';
 
 // Loopback hostnames a locally-run server treats as same-machine callers for DNS
 // rebinding protection; anything else is untrusted by default. Matches the SDK's
@@ -140,7 +140,12 @@ export function createHttpMcpRouter({ mcpServer, logger, port, allowedOrigins: e
   });
   // Runs after the Origin/Host guards and CORS preflight above: a refused Origin stays 403
   // and preflight, which carries no token, is still answered.
-  const gate = bearerAuth ? requireBearerAuth(bearerAuth) : undefined;
+  const gate = bearerAuth
+    ? requireBearerAuth({
+        ...bearerAuth,
+        expectedResource: typeof bearerAuth.expectedResource === 'string' ? new URL(bearerAuth.expectedResource) : bearerAuth.expectedResource,
+      })
+    : undefined;
   const served = gate
     ? {
         fetch: async (request: globalThis.Request, options?: Parameters<typeof handler.fetch>[1]) => {
@@ -189,7 +194,7 @@ export function createHttpMcpRouter({ mcpServer, logger, port, allowedOrigins: e
  * @param options.bearerAuth - Require a verified bearer token on every request; see `CreateHttpMcpRouterOptions.bearerAuth`
  * @returns HTTP server instance
  */
-export async function connectHttp(mcpServerOrFactory: McpServer | (() => McpServer), options: { logger: Logger; app: express.Application; port: number; host?: string; allowedOrigins?: string[]; allowedHosts?: string[]; bearerAuth?: BearerAuthOptions }): Promise<SetupHttpTransportResult> {
+export async function connectHttp(mcpServerOrFactory: McpServer | (() => McpServer), options: { logger: Logger; app: express.Application; port: number; host?: string; allowedOrigins?: string[]; allowedHosts?: string[]; bearerAuth?: McpBearerAuthOptions }): Promise<SetupHttpTransportResult> {
   const { logger, app, port, host = '127.0.0.1', allowedOrigins, allowedHosts, bearerAuth } = options;
 
   const router = createHttpMcpRouter({ mcpServer: mcpServerOrFactory, logger, port, allowedOrigins, allowedHosts, bearerAuth });

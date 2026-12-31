@@ -64,6 +64,14 @@ export interface SetupStdioTransportResult {
   close: () => Promise<void>;
 }
 
+/**
+ * Bearer authentication options for HTTP MCP transports, extending `BearerAuthOptions`
+ * with `expectedResource` for RFC 8707 audience binding.
+ */
+export type McpBearerAuthOptions = BearerAuthOptions & {
+  expectedResource?: string | URL;
+};
+
 export interface CreateHttpMcpRouterOptions {
   /**
    * The MCP server to serve. Either a ready-made instance (shared across
@@ -100,5 +108,5 @@ export interface CreateHttpMcpRouterOptions {
    * A missing or refused token is answered 401 with a `WWW-Authenticate` challenge naming
    * `resourceMetadataUrl`; the verified `AuthInfo` reaches handlers as `ctx.http.authInfo`.
    */
-  bearerAuth?: BearerAuthOptions;
+  bearerAuth?: McpBearerAuthOptions;
 }
