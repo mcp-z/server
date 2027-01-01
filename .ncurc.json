@@ -1,4 +1,4 @@
 {
   "upgrade": true,
-  "reject": ["get-port", "@types/node"]
+  "reject": ["content-disposition", "get-port", "@types/node"]
 }

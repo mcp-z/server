@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.7.1] - 2026-12-31
+
+### Fixed
+
+- `require('@mcp-z/server')` works again on Node 20.0 to 20.18 and 22.0 to 22.11. 2.7.0 failed there with `ERR_REQUIRE_ESM`: `content-disposition` 3 is ESM only, so 2.0 is used.
+
 ## [2.7.0] - 2026-12-31
 
 ### Added
