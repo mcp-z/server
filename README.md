@@ -177,6 +177,21 @@ const router = createFileServingRouter({ resourceStoreUri: 'file:///tmp/files' }
 app.use('/files', router);
 ```
 
+## Opening a file the caller names
+
+`openFileSource(uri, options?)` is an optional helper for tools that read or upload a file a caller points at, by `file://` path or http(s) link. It returns `{ stream, fileName, contentType?, size? }` and writes nothing to disk. The server package itself never calls it.
+
+- By default `file://` is refused (the same message whether or not the file exists) and links may only reach public addresses, on every redirect (at most 5). `allowLocalFiles: true` opens regular local files; `allowPrivateAddresses: true` lets links reach private, loopback and link-local addresses. The two are independent; set them from what your deployment trusts (a stdio server, or a server inside a company network).
+- Links send `user-agent: node` and `accept: */*`, give up after 5 minutes without data, and decode `gzip`, `x-gzip`, `deflate` or `br` (`identity` counts as not compressed; any other `Content-Encoding` fails the call). A non-2xx answer fails the call; errors after the call returns (dropped connection, broken or cut-off data) arrive on `stream`. Pass a `signal` to cancel in any phase until `stream` closes.
+- Always read or destroy `stream` (an unread stream keeps its connection open). There is no size limit, including for compressed files, so count bytes if you buffer in memory.
+
+```ts
+import { openFileSource } from '@mcp-z/server';
+
+const source = await openFileSource(sourceUri, { allowLocalFiles: isStdio, allowPrivateAddresses: isStdio, signal });
+await upload({ name: source.fileName, body: source.stream });
+```
+
 ## Schema helpers
 
 Helpers for consistent tool inputs and output shaping:

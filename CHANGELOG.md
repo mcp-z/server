@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.0] - 2026-12-31
+
+### Added
+
+- `openFileSource(uri, { allowLocalFiles?, allowPrivateAddresses?, signal? })`, with the types `FileSource` and `OpenFileSourceOptions`: opens the file a caller names, a regular `file://` file or an http(s) link, as a stream, with its name, and its content type and size when known. By default `file://` is refused and links reach only public addresses, on every redirect; the two options are independent of each other. A link fails after 5 minutes without data, on a non-2xx answer, or on an unsupported `Content-Encoding`; errors after the call returns (dropped connection, broken data, or a later cancel) arrive on `stream`. Compressed files stored as `gzip`, `x-gzip`, `deflate` or `br` are decoded (`identity` counts as not compressed). `fileName` is always a plain name, never a path. Optional: nothing else in the package uses it.
+- Dependencies `content-disposition`, `follow-redirects`, and `request-filtering-agent`.
+
 ## [2.6.0] - 2026-12-31
 
 ### Added

@@ -2,7 +2,7 @@ import { randomUUID } from 'crypto';
 import { writeFile as fsWriteFile, mkdir } from 'fs/promises';
 import { join, resolve } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { toUSVString } from 'util';
+import { toBaseName } from '../lib/base-name.ts';
 import type { TransportConfig } from '../types.ts';
 import type { FileReservation, FileServingConfig, FileUriConfig } from './types.ts';
 
@@ -113,20 +113,6 @@ export function parseStoredName(storedName: string, delimiter: string): { id: st
     id: storedName.substring(0, index),
     filename: storedName.substring(index + delimiter.length),
   };
-}
-
-/**
- * Reduce a caller-supplied filename to its base name.
- *
- * Takes everything after the last `/` or `\` (on every OS), so directory parts, `..` segments
- * and absolute paths cannot place a file outside the store. An empty result, `.` or `..`
- * becomes `file`. An unpaired surrogate is replaced by U+FFFD. Ordinary names, including spaces, Unicode and the delimiter, are unchanged.
- * @internal
- */
-function toBaseName(originalFilename: string): string {
-  // An unpaired surrogate becomes U+FFFD: the disk would store it that way, and encodeURIComponent throws on it
-  const base = toUSVString(originalFilename.slice(Math.max(originalFilename.lastIndexOf('/'), originalFilename.lastIndexOf('\\')) + 1));
-  return base === '' || base === '.' || base === '..' ? 'file' : base;
 }
 
 /**
