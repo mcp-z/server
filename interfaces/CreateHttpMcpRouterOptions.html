@@ -12,7 +12,7 @@
 <h1>Interface CreateHttpMcpRouterOptions</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">CreateHttpMcpRouterOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#allowedhosts">allowedHosts</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#allowedorigins">allowedOrigins</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#bearerauth">bearerAuth</a><span class="tsd-signature-symbol">?:</span> <a href="../types/McpBearerAuthOptions.html" class="tsd-signature-type tsd-kind-type-alias">McpBearerAuthOptions</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#logger">logger</a><span class="tsd-signature-symbol">:</span> <a href="../types/Logger.html" class="tsd-signature-type tsd-kind-type-alias">Logger</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#mcpserver">mcpServer</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">McpServer</span> <span class="tsd-signature-symbol">|</span> (<span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">McpServer</span>)<span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#port">port</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/5c858636597f5b89b7f9332a83bc8ef1bdcbf069/src/types.ts#L75">types.ts:75</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/3781b09bcbf8795266e6f74e30796b2cfa3a1d68/src/types.ts#L75">types.ts:75</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -37,7 +37,7 @@
 See <code>allowedOrigins</code> - same reasoning, same additive behavior.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/5c858636597f5b89b7f9332a83bc8ef1bdcbf069/src/types.ts#L105">types.ts:105</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/3781b09bcbf8795266e6f74e30796b2cfa3a1d68/src/types.ts#L105">types.ts:105</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="allowedorigins"><code class="tsd-tag">Optional</code><span>allowed<wbr/>Origins</span><a href="#allowedorigins" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">allowedOrigins</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
@@ -49,7 +49,7 @@ explicit declaration of the server's public identity. Loopback access
 either way, since these are additive, not a replacement.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/5c858636597f5b89b7f9332a83bc8ef1bdcbf069/src/types.ts#L100">types.ts:100</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/3781b09bcbf8795266e6f74e30796b2cfa3a1d68/src/types.ts#L100">types.ts:100</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="bearerauth"><code class="tsd-tag">Optional</code><span>bearer<wbr/>Auth</span><a href="#bearerauth" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">bearerAuth</span><span class="tsd-signature-symbol">?:</span> <a href="../types/McpBearerAuthOptions.html" class="tsd-signature-type tsd-kind-type-alias">McpBearerAuthOptions</a></div>
@@ -58,12 +58,12 @@ A missing or refused token is answered 401 with a <code>WWW-Authenticate</code> 
 <code>resourceMetadataUrl</code>; the verified <code>AuthInfo</code> reaches handlers as <code>ctx.http.authInfo</code>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/5c858636597f5b89b7f9332a83bc8ef1bdcbf069/src/types.ts#L111">types.ts:111</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/3781b09bcbf8795266e6f74e30796b2cfa3a1d68/src/types.ts#L111">types.ts:111</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="logger"><span>logger</span><a href="#logger" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">logger</span><span class="tsd-signature-symbol">:</span> <a href="../types/Logger.html" class="tsd-signature-type tsd-kind-type-alias">Logger</a></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/5c858636597f5b89b7f9332a83bc8ef1bdcbf069/src/types.ts#L85">types.ts:85</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/3781b09bcbf8795266e6f74e30796b2cfa3a1d68/src/types.ts#L85">types.ts:85</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="mcpserver"><span>mcp<wbr/>Server</span><a href="#mcpserver" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">mcpServer</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">McpServer</span> <span class="tsd-signature-symbol">|</span> (<span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">McpServer</span>)</div>
@@ -75,7 +75,7 @@ from the same factory for the modern path and the 2025-era stateless
 fallback alike.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/5c858636597f5b89b7f9332a83bc8ef1bdcbf069/src/types.ts#L84">types.ts:84</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/3781b09bcbf8795266e6f74e30796b2cfa3a1d68/src/types.ts#L84">types.ts:84</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="port"><span>port</span><a href="#port" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">port</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
@@ -84,7 +84,7 @@ allow-list for DNS rebinding protection (see <code>getLoopbackOrigins</code> /
 <code>getLoopbackHosts</code> in <code>transports/http.ts</code>).</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/5c858636597f5b89b7f9332a83bc8ef1bdcbf069/src/types.ts#L91">types.ts:91</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/3781b09bcbf8795266e6f74e30796b2cfa3a1d68/src/types.ts#L91">types.ts:91</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
