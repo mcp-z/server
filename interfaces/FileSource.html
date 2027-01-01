@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">FileSource</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#contenttype">contentType</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#filename">fileName</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#size">size</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#stream">stream</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Readable</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/8d5d553268d858999c13f9a418f9f0de5f604365/src/lib/open-file-source.ts#L11">lib/open-file-source.ts:11</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/999b08f19e65e0fe9b74e91fb30666ac19ad9cfd/src/lib/open-file-source.ts#L11">lib/open-file-source.ts:11</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -37,28 +37,28 @@
 <div class="tsd-comment tsd-typography"><p>MIME type from the Content-Type header (http/https sources only)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/8d5d553268d858999c13f9a418f9f0de5f604365/src/lib/open-file-source.ts#L17">lib/open-file-source.ts:17</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/999b08f19e65e0fe9b74e91fb30666ac19ad9cfd/src/lib/open-file-source.ts#L17">lib/open-file-source.ts:17</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="filename"><span>file<wbr/>Name</span><a href="#filename" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">fileName</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>A plain name, never a path: the file's own name, or the link's Content-Disposition or path, cut to the part after the last <code>/</code> or <code>\\</code> (decided after decoding; an empty name, <code>.</code> and <code>..</code> become <code>upload.bin</code>), so joining it to a folder cannot leave the folder</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/8d5d553268d858999c13f9a418f9f0de5f604365/src/lib/open-file-source.ts#L15">lib/open-file-source.ts:15</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/999b08f19e65e0fe9b74e91fb30666ac19ad9cfd/src/lib/open-file-source.ts#L15">lib/open-file-source.ts:15</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="size"><code class="tsd-tag">Optional</code><span>size</span><a href="#size" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">size</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
 <div class="tsd-comment tsd-typography"><p>File size in bytes when known (file:// via stat, http/https via Content-Length; absent when the body was decoded)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/8d5d553268d858999c13f9a418f9f0de5f604365/src/lib/open-file-source.ts#L19">lib/open-file-source.ts:19</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/999b08f19e65e0fe9b74e91fb30666ac19ad9cfd/src/lib/open-file-source.ts#L19">lib/open-file-source.ts:19</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="stream"><span>stream</span><a href="#stream" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">stream</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Readable</span></div>
 <div class="tsd-comment tsd-typography"><p>Binary read stream of the file content (decoded when the link stores it compressed)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/mcp-z/server/blob/8d5d553268d858999c13f9a418f9f0de5f604365/src/lib/open-file-source.ts#L13">lib/open-file-source.ts:13</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/mcp-z/server/blob/999b08f19e65e0fe9b74e91fb30666ac19ad9cfd/src/lib/open-file-source.ts#L13">lib/open-file-source.ts:13</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
