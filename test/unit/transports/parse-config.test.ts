@@ -17,6 +17,15 @@ describe('transports/parse-config', () => {
       assert.strictEqual(config.port, 3000);
     });
 
+    it('refuses a value for --stdio', () => {
+      for (const arg of ['--stdio=', '--stdio=true']) assert.throws(() => parseConfig([arg, '--port=3000'], {}), /Use --stdio \(do not pass a value\)/);
+    });
+
+    it('refuses --port without a value, and takes an empty PORT as not set', () => {
+      for (const args of [['--port='], ['--port'], ['--port', '--headless']]) assert.throws(() => parseConfig(args, {}), /--port is empty or has no value/);
+      assert.deepStrictEqual(parseConfig([], { PORT: '' }), parseConfig([], {}));
+    });
+
     it('returns stdio transport when --stdio flag provided', () => {
       const config = parseConfig(['--stdio'], {});
 

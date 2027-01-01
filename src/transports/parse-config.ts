@@ -46,11 +46,18 @@ export function parseConfig(args: string[], env: Record<string, string | undefin
     allowPositionals: true,
   });
 
+  for (const name of ['port'] as const) {
+    const value = values[name];
+    // parseArgs gives true for a last argument without a value, and takes a following option as the value.
+    if (value !== undefined && (typeof value !== 'string' || value.trim() === '' || value.startsWith('--'))) throw new Error(`--${name} is empty or has no value: give it a value (--${name}=<value>) or remove it`);
+  }
+
   const cliPort = typeof values.port === 'string' ? Number(values.port) : undefined;
   const envPort = env.PORT ? Number(env.PORT) : undefined;
   const port = cliPort ?? envPort; // CLI flag overrides env var
 
   // Determine transport type: stdio XOR http
+  if (typeof values.stdio === 'string') throw new Error('Use --stdio (do not pass a value)');
   const useStdio = typeof values.stdio === 'boolean' ? values.stdio : undefined;
 
   // Default to stdio when no port specified, or when --stdio flag provided

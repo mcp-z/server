@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.2] - 2026-12-31
+
+### Fixed
+
+- `parseConfig` refuses `--port` without a value. Before, the server started over stdio without saying so.
+- `parseConfig` refuses a value for `--stdio` (`--stdio=true`). Before, the flag was ignored.
+
 ## [2.7.1] - 2026-12-31
 
 ### Fixed
